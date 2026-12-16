@@ -1,0 +1,20 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Images & local datasets
+data/
+*.jpg
+*.jpeg
+*.png
+*.bmp
+
+# Training outputs
+output/
+*.pdparams
+*.pdopt
+*.states
