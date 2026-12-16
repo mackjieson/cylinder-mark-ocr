@@ -13,6 +13,9 @@ data/
 *.png
 *.bmp
 
+# README demo images
+!docs/samples/*.jpg
+
 # Training outputs
 output/
 *.pdparams

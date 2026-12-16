@@ -15,6 +15,32 @@
 - **金属表面冲压/镂空数字识别**：适用于高对比度凹陷数字字符（如钢瓶、压力容器、金属铭牌或机械零件上的点阵/冲压数字编码）的轻量级端侧部署（CPU ONNX Runtime 即可运行）。
 - **业务清单兜底校验**：配合位数过滤（`--ok-lens`）或已知批次清单右对齐匹配，进一步提升产线实际过检率。
 
+### 测试样例
+
+仓库自带 2 张可直接复现的样例。v2.2 在本机实测结果如下。
+
+**1. 瓶肩现场图（端到端检测 + 识别）**
+
+冲压凹陷出厂编码位于瓶肩，角阀在上方开孔内。适合产线工位原图。
+
+![瓶肩冲压出厂编码现场图](docs/samples/scene_068260903659.jpg)
+
+```bash
+python3 scripts/infer.py --input docs/samples/scene_068260903659.jpg --tighten --ok-lens 12
+# 期望：068260903659
+```
+
+**2. 已裁切水平文字行（仅识别）**
+
+检测框拉正后的文字行，可跳过检测直接识别。
+
+![裁切后的水平文字行](docs/samples/crop_068260952003.jpg)
+
+```bash
+python3 scripts/infer.py --input docs/samples/crop_068260952003.jpg --no-det --tighten
+# 期望：068260952003
+```
+
 ### 适用范围与限制
 
 - **适用范围**：钢瓶瓶肩冲压凹陷码、镂空数字码（高对比度纯数字编码，如 `020390060`、`0112216629451`）。
@@ -48,6 +74,8 @@ cylinder-mark-ocr/
 │       └── v2.2/
 │           ├── ch_PP-OCRv4_rec.onnx      # v2.2 纯数字识别模型
 │           └── ppocr_keys_v1.txt         # 数字字典 (0-9)
+├── docs/
+│   └── samples/                          # README 测试样例图
 ├── scripts/
 │   └── infer.py                          # 独立 ONNX 推理脚本
 ├── train/
@@ -132,6 +160,32 @@ An industrial OCR project for recognizing stamped/debossed serial numbers (digit
 - **Debossed Metal Digit Recognition**: Suitable for lightweight CPU deployment via ONNX Runtime on high-contrast stamped/hollowed digits (gas cylinders, pressure vessels, metal nameplates, or machined parts).
 - **Business-Rule Post-Filtering**: Works seamlessly with digit-length constraints (`--ok-lens`) or candidate-list matching to further improve production pass rates.
 
+### Sample Images
+
+Two images are included so the commands below can be reproduced as-is. Results below were measured locally with v2.2.
+
+**1. Shoulder scene (end-to-end detection + recognition)**
+
+The stamped serial sits on the cylinder shoulder, with the valve opening above it. This is the production-station case.
+
+![Stamped serial on a cylinder shoulder](docs/samples/scene_068260903659.jpg)
+
+```bash
+python3 scripts/infer.py --input docs/samples/scene_068260903659.jpg --tighten --ok-lens 12
+# expected: 068260903659
+```
+
+**2. Cropped horizontal line (recognition only)**
+
+A perspective-corrected text line. Skip detection and run recognition directly.
+
+![Cropped horizontal serial line](docs/samples/crop_068260952003.jpg)
+
+```bash
+python3 scripts/infer.py --input docs/samples/crop_068260952003.jpg --no-det --tighten
+# expected: 068260952003
+```
+
 ### Scope & Limitations
 
 - **In Scope**: High-contrast stamped/debossed or hollowed numeric serial numbers (e.g., `020390060`, `0112216629451`).
@@ -165,6 +219,8 @@ cylinder-mark-ocr/
 │       └── v2.2/
 │           ├── ch_PP-OCRv4_rec.onnx      # v2.2 digits recognition ONNX model
 │           └── ppocr_keys_v1.txt         # Digits dictionary (0-9)
+├── docs/
+│   └── samples/                          # README sample images
 ├── scripts/
 │   └── infer.py                          # Standalone ONNX inference script
 ├── train/
